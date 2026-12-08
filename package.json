@@ -1,0 +1,69 @@
+{
+  "name": "vscode-specdojo",
+  "displayName": "SpecDojo",
+  "description": "Document navigation and Markdown table formatting for SpecDojo projects",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "specdojo",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:markdown",
+    "onLanguage:yaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": [
+      "media/chat.css"
+    ],
+    "commands": [
+      {
+        "command": "specdojo.openById",
+        "title": "SpecDojo: Open Document by ID"
+      },
+      {
+        "command": "specdojo.formatMarkdownTable",
+        "title": "SpecDojo: Format Markdown Table"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package --no-dependencies",
+    "reinstall": "code --uninstall-extension specdojo.vscode-specdojo; code --install-extension \"vscode-specdojo-$npm_package_version.vsix\"",
+    "rebuild": "npm run package && code --uninstall-extension specdojo.vscode-specdojo; code --install-extension \"vscode-specdojo-$npm_package_version.vsix\"",
+    "test": "tsc -p tsconfig.test.json && node --test \"out-test/test/**/*.test.js\"",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.12",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.1",
+    "eslint": "^10.15.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1",
+    "glob": "^14.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/specdojo/specdojo-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/specdojo/specdojo-vscode/issues"
+  },
+  "homepage": "https://github.com/specdojo/specdojo-vscode#readme"
+}
