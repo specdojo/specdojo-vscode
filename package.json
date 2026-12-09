@@ -35,12 +35,15 @@
   },
   "scripts": {
     "compile": "tsc -p ./",
+    "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "package": "npm run compile && vsce package --no-dependencies",
     "reinstall": "code --uninstall-extension specdojo.vscode-specdojo; code --install-extension \"vscode-specdojo-$npm_package_version.vsix\"",
     "rebuild": "npm run package && code --uninstall-extension specdojo.vscode-specdojo; code --install-extension \"vscode-specdojo-$npm_package_version.vsix\"",
     "test": "tsc -p tsconfig.test.json && node --test \"out-test/test/**/*.test.js\"",
+    "test:unit": "npm test",
     "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "lint:ts": "npm run lint",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
